@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Combustible Reportes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a2b4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reportes comb.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+html,body{margin:0;height:100%;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1F2328;background:#F4F5F7}
+body{display:flex;flex-direction:column;height:100dvh}
+[hidden]{display:none!important}
+#barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#fff;border-bottom:1px solid #D9DCE1}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;min-height:40px;padding:0 16px;background:#1a2b4a;color:#fff;cursor:pointer}
+#marco{position:relative;flex:1;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#carga{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;background:#F4F5F7}
+#carga img{width:96px;height:96px;border-radius:22px}
+</style>
+</head>
+<body>
+<div id="barra" hidden><span>Instala Combustible Reportes en este equipo</span><button id="inst">Instalar</button></div>
+<div id="marco">
+  <iframe id="app" title="Combustible Reportes" allow="clipboard-write"></iframe>
+  <div id="carga"><img src="icon-192.png" alt=""><div id="msj" role="status">Cargando…</div><button id="otra" hidden>Reintentar</button></div>
+</div>
+<script>
+var $ = function (id) { return document.getElementById(id); }, pedir = null, reloj;
+function abrir() {
+  clearTimeout(reloj);
+  $('carga').hidden = false; $('otra').hidden = true; $('msj').textContent = 'Cargando…';
+  if (!navigator.onLine) { $('msj').textContent = 'No hay internet. La app necesita conexión para abrir.'; $('otra').hidden = false; return; }
+  $('app').src = 'https://script.google.com/macros/s/AKfycbx2HN3LOcDB2yalgg_EcW-UNz-7mP_nlredOjvEFzkus8fMokyKBRcoeBHdA9ENFcZGoQ/exec?vista=escritorio';
+  reloj = setTimeout(function () { $('msj').textContent = 'Está tardando más de lo normal.'; $('otra').hidden = false; }, 12000);
+}
+$('app').onload = function () { if (this.src) { clearTimeout(reloj); $('carga').hidden = true; } };
+$('otra').onclick = abrir;
+addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedir = e; $('barra').hidden = false; });
+addEventListener('appinstalled', function () { $('barra').hidden = true; });
+$('inst').onclick = function () { if (pedir) pedir.prompt(); pedir = null; $('barra').hidden = true; };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+abrir();
+</script>
+</body>
+</html>
