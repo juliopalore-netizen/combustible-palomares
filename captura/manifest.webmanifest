@@ -2,7 +2,7 @@
   "name": "Combustible Palomares",
   "short_name": "Combustible",
   "description": "Captura de cargas de combustible - Materiales Palomares",
-  "id": "./",
+  "id": "/combustible-palomares/captura/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

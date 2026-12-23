@@ -2,7 +2,7 @@
   "name": "Combustible Reportes",
   "short_name": "Reportes comb.",
   "description": "Rendimientos, gráficas y reportes de combustible - Materiales Palomares",
-  "id": "./",
+  "id": "/combustible-palomares/escritorio/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
